@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acesso</title>
+
+<style>
+body {
+    background: #0d0d0d;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    margin-top: 40px;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+p {
+    color: #aaa;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn {
+    background: #2a2a2a;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.done {
+    background: #2ecc71;
+}
+
+.lock {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.unlock-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    background: #333;
+    color: white;
+    border: none;
+    margin-top: 20px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Você está a poucos passos do seu destino</h1>
+    <p>Complete as ações abaixo para liberar o conteúdo</p>
+
+    <h3>Progresso: <span id="progress">0/3</span></h3>
+
+    <div class="card">
+        <span>📸 Siga no Instagram</span>
+        <button class="btn" onclick="action(1, 'https://instagram.com/SEUUSUARIO')">Pendente</button>
+    </div>
+
+    <div class="card">
+        <span>📸 Siga no Instagram</span>
+        <button class="btn" onclick="action(2, 'https://instagram.com/SEUUSUARIO2')">Pendente</button>
+    </div>
+
+    <div class="card">
+        <span>✈️ Entre no Telegram</span>
+        <button class="btn" onclick="action(3, 'https://t.me/SEUCANAL')">Pendente</button>
+    </div>
+
+    <button id="unlock" class="unlock-btn lock">🔒 Acesse o conteúdo</button>
+</div>
+
+<script>
+let progress = JSON.parse(localStorage.getItem("progress")) || [false, false, false];
+
+function updateUI() {
+    let buttons = document.querySelectorAll(".btn");
+    let done = 0;
+
+    progress.forEach((p, i) => {
+        if (p) {
+            buttons[i].innerText = "Concluído";
+            buttons[i].classList.add("done");
+            done++;
+        }
+    });
+
+    document.getElementById("progress").innerText = done + "/3";
+
+    if (done === 3) {
+        let unlock = document.getElementById("unlock");
+        unlock.classList.remove("lock");
+        unlock.innerText = "Acessar conteúdo";
+        unlock.onclick = () => {
+            window.location.href = "https://SEULINKAQUI.com";
+        }
+    }
+}
+
+function action(index, link) {
+    if (!progress[index - 1]) {
+        progress[index - 1] = true;
+        localStorage.setItem("progress", JSON.stringify(progress));
+        window.open(link, "_blank");
+        updateUI();
+    }
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
